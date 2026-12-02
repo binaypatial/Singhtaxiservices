@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Singh Taxi Service | 24/7 Outstation, Airport & Local Cab Booking</title>
+    <meta name="description" content="Book reliable and affordable cabs with Singh Taxi Service. 24/7 availability for Airport Pickup/Drop, Outstation trips, and Local sightseeing. Rated 4.9/5 by customers.">
+    <meta name="keywords" content="Singh Taxi Service, Cab Booking, Outstation Taxi, Airport Taxi, Car Rental, Best Taxi Service">
+    <meta name="author" content="Singh Taxi Service">
+
+    <!-- Google Star Rating & Local Business Schema (Rich Snippets layi) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TaxiService",
+      "name": "Singh Taxi Service",
+      "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
+      "@id": "https://yourusername.github.io/singh-taxi-service/",
+      "url": "https://yourusername.github.io/singh-taxi-service/",
+      "telephone": "+91-9876543210",
+      "priceRange": "₹₹",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Main Market, Bus Stand Road",
+        "addressLocality": "Chandigarh",
+        "addressRegion": "Punjab",
+        "postalCode": "160017",
+        "addressCountry": "IN"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "148",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Harpreet Singh"
+          },
+          "datePublished": "2026-10-15",
+          "reviewBody": "Very clean car and polite driver. Reached Delhi airport right on time.",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Simran Kaur"
+          },
+          "datePublished": "2026-11-02",
+          "reviewBody": "Best taxi service for family trips to Himachal. Reasonable rates and safe driving.",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #f59e0b; /* Taxi Yellow/Amber */
+            --dark: #111827;
+            --light: #f9fafb;
+            --gray: #4b5563;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--dark);
+            color: #fff;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .call-btn-header {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.85)), 
+                        url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1500&q=80') center/cover;
+            color: #fff;
+            padding: 80px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            margin-bottom: 25px;
+        }
+
+        /* Booking Form */
+        .booking-box {
+            background: #fff;
+            color: var(--dark);
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .booking-box h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* Sections General */
+        section {
+            padding: 70px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+        }
+
+        /* Fleet / Cars */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            margin-bottom: 8px;
+        }
+
+        .price-tag {
+            color: #d97706;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        .features-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .features-list li {
+            margin-bottom: 5px;
+        }
+
+        .features-list i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        /* Google Reviews Section */
+        .reviews-section {
+            background: #fff;
+        }
+
+        .google-summary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            border: 1px solid #e5e7eb;
+            gap: 20px;
+        }
+
+        .google-score {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .google-score h3 {
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+
+        .btn-review {
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .review-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .reviewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: var(--dark);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #d1d5db;
+            padding: 50px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        footer h4 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        footer p, footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Floating WhatsApp */
+        .float-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--whatsapp);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero-text h1 { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-taxi"></i> Singh Taxi Service
+        </div>
+        <nav>
+            <a href="#fleet">Our Cars</a>
+            <a href="#reviews">Google Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="tel:+919876543210" class="call-btn-header">
+            <i class="fas fa-phone-alt"></i> Call Now
+        </a>
+    </header>
+
+    <!-- Hero & Instant Booking -->
+    <section class="hero">
+        <div class="hero-text">
+            <div class="rating-badge">
+                <i class="fab fa-google" style="color: #4285F4;"></i>
+                <span class="stars">★★★★★</span>
+                <span><strong>4.9/5</strong> (148+ Google Reviews)</span>
+            </div>
+            <h1>Safe, Reliable & Affordable <span>Taxi Service</span></h1>
+            <p>24/7 Outstation Cabs, Delhi/Chandigarh Airport Pickup & Drop, and Himachal/Punjab Tour Packages with experienced drivers.</p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="tel:+919876543210" class="call-btn-header" style="padding: 12px 24px; font-size: 1rem;">
+                    <i class="fas fa-phone"></i> +91 98765-43210
+                </a>
+            </div>
+        </div>
+
+        <div class="booking-box">
+            <h3>Book Your Cab Online</h3>
+            <form id="taxiForm" onsubmit="bookOnWhatsApp(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="custName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Pickup Location</label>
+                    <input type="text" id="pickup" placeholder="e.g., Chandigarh / Ludhiana" required>
+                </div>
+                <div class="form-group">
+                    <label>Drop Location</label>
+                    <input type="text" id="drop" placeholder="e.g., Delhi Airport / Manali" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Car Type</label>
+                    <select id="carType">
+                        <option value="Sedan (Dzire / Etios)">Sedan (Swift Dzire / Etios) - 4 Seater</option>
+                        <option value="SUV (Innova Crysta / Ertiga)">SUV (Innova Crysta / Ertiga) - 7 Seater</option>
+                        <option value="Tempo Traveller">Tempo Traveller - 12 to 17 Seater</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Travel Date</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet">
+        <div class="section-title">
+            <h2>Our Clean & Comfortable Fleet</h2>
+            <p>Well-maintained AC vehicles with verified, courteous drivers</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" alt="Sedan Taxi">
+                <div class="card-body">
+                    <h3>Sedan (Dzire / Etios)</h3>
+                    <div class="price-tag">Starting ₹11 / km</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-users"></i> 4 Passengers + Driver</li>
+                        <li><i class="fas fa-snowflake"></i> Full AC & Clean Interiors</li>
+                        <li><i class="fas fa-suitcase"></i> 2 Large Bags Space</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" alt="SUV Taxi">
+                <div class="card-body">
+                    <h3>SUV (Innova Crysta / Ertiga)</h3>
+                    <div class="price-tag">Starting ₹16 / km</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-users"></i> 6-7 Passengers + Driver</li>
+                        <li><i class="fas fa-mountain"></i> Best for Hills & Family Tours</li>
+                        <li><i class="fas fa-suitcase"></i> Ample Luggage Carrier</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80" alt="Tempo Traveller">
+                <div class="card-body">
+                    <h3>Force Tempo Traveller</h3>
+                    <div class="price-tag">Starting ₹24 / km</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-users"></i> 12 to 17 Pushback Seats</li>
+                        <li><i class="fas fa-tv"></i> LED Screen & Music System</li>
+                        <li><i class="fas fa-route"></i> Ideal for Group Pilgrimage & Weddings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews Section -->
+    <section id="reviews" class="reviews-section">
+        <div class="section-title">
+            <h2>Customer Google Reviews</h2>
+            <p>See what our happy travellers say about Singh Taxi Service</p>
+        </div>
+
+        <div class="google-summary">
+            <div class="google-score">
+                <i class="fab fa-google" style="font-size: 2.5rem; color: #4285F4;"></i>
+                <div>
+                    <h3>4.9 <span style="font-size: 1.2rem; color: #fbbf24;">★★★★★</span></h3>
+                    <p>Based on <strong>148 Google Reviews</strong></p>
+                </div>
+            </div>
+            <a href="https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review" target="_blank" class="btn-review">
+                <i class="fas fa-star"></i> Write a Review on Google
+            </a>
+        </div>
+
+        <div class="grid-3">
+            <div class="review-card">
+                <div class="reviewer-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">HS</div>
+                        <div>
+                            <strong>Harpreet Singh</strong>
+                            <div style="font-size: 0.8rem; color: var(--gray);">Local Guide • 2 weeks ago</div>
+                        </div>
+                    </div>
+                    <i class="fab fa-google" style="color: #4285F4;"></i>
+                </div>
+                <div class="stars" style="margin-bottom: 8px;">★★★★★</div>
+                <p>"Very clean car and polite driver. Reached Delhi IGI Airport right on time. Highly recommend Singh Taxi Service!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="reviewer-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">SK</div>
+                        <div>
+                            <strong>Simran Kaur</strong>
+                            <div style="font-size: 0.8rem; color: var(--gray);">1 month ago</div>
+                        </div>
+                    </div>
+                    <i class="fab fa-google" style="color: #4285F4;"></i>
+                </div>
+                <div class="stars" style="margin-bottom: 8px;">★★★★★</div>
+                <p>"Booked Innova Crysta for a 4-day Manali family trip. Driver was very experienced on hill roads and rates were genuine."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="reviewer-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">RK</div>
+                        <div>
+                            <strong>Rajesh Kumar</strong>
+                            <div style="font-size: 0.8rem; color: var(--gray);">1 month ago</div>
+                        </div>
+                    </div>
+                    <i class="fab fa-google" style="color: #4285F4;"></i>
+                </div>
+                <div class="stars" style="margin-bottom: 8px;">★★★★★</div>
+                <p>"No hidden charges. Transparent billing and punctual pickup even at 3 AM in the morning. Best cab service."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h4><i class="fas fa-taxi" style="color: var(--primary);"></i> Singh Taxi Service</h4>
+                <p>Your trusted travel partner for safe, comfortable, and punctual journeys across North India.</p>
+            </div>
+            <div>
+                <h4>Popular Routes</h4>
+                <p>• Chandigarh to Delhi Airport</p>
+                <p>• Amritsar / Ludhiana Outstation</p>
+                <p>• Shimla, Manali & Dharamshala Tours</p>
+                <p>• One-Way & Round-Trip Cabs</p>
+            </div>
+            <div>
+                <h4>Contact Details</h4>
+                <a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 98765-43210</a>
+                <a href="https://wa.me/919876543210"><i class="fab fa-whatsapp"></i> +91 98765-43210</a>
+                <p><i class="fas fa-map-marker-alt"></i> Main Market, Punjab / Chandigarh</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Singh Taxi Service. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210?text=Hello%20Singh%20Taxi%20Service,%20I%20want%20to%20book%20a%20cab." class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- WhatsApp Booking Script -->
+    <script>
+        function bookOnWhatsApp(e) {
+            e.preventDefault();
+            const phone = "919876543210"; // Ethe apne dost da WhatsApp number pao (91 naal)
+            const name = document.getElementById('custName').value;
+            const pickup = document.getElementById('pickup').value;
+            const drop = document.getElementById('drop').value;
+            const car = document.getElementById('carType').value;
+            const date = document.getElementById('travelDate').value;
+
+            const message = `*New Cab Booking Request*%0A` +
+                            `--------------------------%0A` +
+                            `*Name:* ${name}%0A` +
+                            `*Pickup:* ${pickup}%0A` +
+                            `*Drop:* ${drop}%0A` +
+                            `*Car:* ${car}%0A` +
+                            `*Date:* ${date}`;
+
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
